@@ -3,9 +3,8 @@ kind: Service
 metadata:
   name: node-app
 spec:
-  selector:
-    app: node-app
+  type: LoadBalancer      # add this, or change ClusterIP to it
   ports:
-    - port: 8080
-      targetPort: 8080
+    - port: 80            # was 8080
+      targetPort: 8080    # add if missing
   type: ClusterIP
